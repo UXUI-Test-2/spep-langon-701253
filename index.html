@@ -59,7 +59,8 @@ a { color: inherit; text-decoration: none; }
 }
 .lede { margin: 12px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.6; max-width: 560px; }
 
-.variant { margin-top: 48px; }
+.variant { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+.variant:first-of-type { margin-top: 40px; }
 .variant-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
 .variant-head h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.48px; }
 .variant-head span { color: var(--ink-2); font-size: 14px; }
@@ -75,8 +76,19 @@ a { color: inherit; text-decoration: none; }
 }
 .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -16px rgb(20 23 31 / 0.28); border-color: var(--blue); }
 .card:active { transform: translateY(-1px); }
-.thumb { position: relative; aspect-ratio: 16 / 10; background: #0b1230; overflow: hidden; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.thumb { position: relative; aspect-ratio: 16 / 10; background: #0b1230; overflow: hidden; container-type: inline-size; }
+.thumb > img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+/* PC 썸네일: 데스크톱 목업 */
+.thumb-pc { display: grid; place-items: center; background: radial-gradient(120% 90% at 70% 10%, #14267a 0%, #0a1450 55%, #070d36 100%); }
+.imac { width: 70cqw; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 2.4cqw 3cqw rgb(2 6 30 / 0.55)); }
+.imac-body { position: relative; width: 100%; padding: 1.6cqw 1.6cqw 0; background: linear-gradient(180deg, #f4f5f7, #dfe1e6); border-radius: 2.4cqw 2.4cqw 1.4cqw 1.4cqw; }
+.imac-body::before { content: ""; position: absolute; top: 0.6cqw; left: 50%; width: 0.5cqw; height: 0.5cqw; margin-left: -0.25cqw; border-radius: 50%; background: #6b7080; }
+.imac-screen { aspect-ratio: 1440 / 741; background: #000; border: 0.18cqw solid #0a0b10; border-radius: 0.5cqw; overflow: hidden; }
+.imac-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.imac-chin { height: 6.6cqw; }
+.imac-neck { width: 9cqw; height: 6.4cqw; background: linear-gradient(90deg, #cfd2d8, #eceef1 45%, #c5c8cf); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.imac-base { width: 19cqw; height: 1.3cqw; background: linear-gradient(180deg, #e9ebee, #b9bcc4); border-radius: 0.4cqw 0.4cqw 0.9cqw 0.9cqw; }
 .card-body { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px 18px; }
 .card-title { font-size: 18px; line-height: 1.4; font-weight: 700; letter-spacing: -0.36px; }
 .card-sub { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--ink-2); font-weight: 500; }
@@ -141,7 +153,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .home { padding: 40px 16px 56px; }
   .pair { grid-template-columns: 1fr; gap: 16px; }
-  .variant { margin-top: 36px; }
+  .variant { margin-top: 32px; padding-top: 28px; }
   .bar { gap: 8px; padding: 0 12px; flex-wrap: nowrap; overflow-x: auto; }
   .back span, .ext span { display: none; }
   .back { padding: 0 10px; }
@@ -230,8 +242,12 @@ a { color: inherit; text-decoration: none; }
       DEVICES.forEach(function (d) {
         var key = v.key + "-" + d.key;
         var a = el("a", { "class": "card", href: "#/" + key });
+        var alt = v.label + ' ' + d.name + ' 첫 화면';
+        var thumb = d.key === 'pc'
+          ? '<div class="thumb thumb-pc"><div class="imac"><div class="imac-body"><div class="imac-screen"><img src="thumbs/' + key + '.jpg" width="1200" height="618" alt="' + alt + '" loading="lazy" decoding="async"></div><div class="imac-chin"></div></div><div class="imac-neck"></div><div class="imac-base"></div></div></div>'
+          : '<div class="thumb"><img src="thumbs/' + key + '.jpg" width="960" height="600" alt="' + alt + '" loading="lazy" decoding="async"></div>';
         a.innerHTML =
-          '<div class="thumb"><img src="thumbs/' + key + '.jpg" width="960" height="600" alt="' + v.label + ' ' + d.name + ' 첫 화면" loading="lazy" decoding="async"></div>' +
+          thumb +
           '<div class="card-body"><div><div class="card-title">' + v.label + ' · ' + d.name + '</div>' +
           '<div class="card-sub">' + d.sub + '</div></div>' +
           '<span class="go">바로가기 ' + arrow + '</span></div>';
