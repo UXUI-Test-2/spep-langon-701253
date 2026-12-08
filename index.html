@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPEP LangON 시안</title>
+<meta name="description" content="SPEP LangON A·B·C안의 PC 소개 페이지와 모바일 시안을 한곳에서 보는 공유용 페이지">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563EB'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h8' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root {
+  --blue: #2563eb;
+  --blue-press: #1d4ed8;
+  --blue-soft: #eff4ff;
+  --page: #f4f5f7;
+  --card: #ffffff;
+  --ink: #14171f;
+  --ink-2: #5a6170;
+  --line: #e2e5eb;
+  --bar-h: 56px;
+  --font: "Pretendard Variable", Pretendard, -apple-system, "Noto Sans KR", system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1117;
+    --card: #171b24;
+    --ink: #eef0f5;
+    --ink-2: #9aa2b3;
+    --line: #272d3a;
+    --blue-soft: #16223f;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 500 16px/1.4 var(--font);
+  letter-spacing: -0.32px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 12px; }
+[hidden] { display: none !important; }
+
+/* ───── 목록 화면 ───── */
+.home { min-height: 100%; padding: 64px 24px 80px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+.home h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: calc(1em * -0.02);
+}
+.lede { margin: 12px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.6; max-width: 560px; }
+
+.variant { margin-top: 48px; }
+.variant-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.variant-head h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.48px; }
+.variant-head span { color: var(--ink-2); font-size: 14px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease), border-color 160ms;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -16px rgb(20 23 31 / 0.28); border-color: var(--blue); }
+.card:active { transform: translateY(-1px); }
+.thumb { position: relative; aspect-ratio: 16 / 10; background: #0b1230; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.card-body { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px 18px; }
+.card-title { font-size: 18px; line-height: 1.4; font-weight: 700; letter-spacing: -0.36px; }
+.card-sub { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--ink-2); font-weight: 500; }
+.go {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 16px;
+  border-radius: 999px;
+  background: var(--blue); color: #fff;
+  font-size: 14px; font-weight: 600; letter-spacing: -0.28px;
+  transition: background 160ms;
+}
+.card:hover .go { background: var(--blue-press); }
+.go svg { transition: transform 260ms var(--ease); }
+.card:hover .go svg { transform: translateX(3px); }
+
+.foot { margin-top: 56px; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+/* ───── 보기 화면 ───── */
+.viewer { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0b1230; }
+.bar {
+  flex: none; height: var(--bar-h);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 16px;
+  background: var(--card); border-bottom: 1px solid var(--line);
+}
+.back {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 14px 0 10px;
+  border-radius: 999px; border: 1px solid var(--line);
+  font-size: 14px; font-weight: 600; letter-spacing: -0.28px;
+  transition: background 160ms, border-color 160ms;
+}
+.back:hover { background: var(--blue-soft); border-color: var(--blue); }
+.group { display: inline-flex; padding: 4px; gap: 4px; background: var(--page); border-radius: 999px; }
+.group a {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 32px; min-width: 56px; padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px; font-weight: 600; letter-spacing: -0.28px; color: var(--ink-2);
+  transition: background 160ms, color 160ms;
+}
+.group a:hover { color: var(--ink); }
+.group a[aria-current="page"] { background: var(--blue); color: #fff; }
+.spacer-grow { flex: 1; }
+.ext { font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 8px; border-radius: 12px; }
+.ext:hover { color: var(--blue); }
+.stage { position: relative; flex: 1; min-height: 0; }
+.stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.loading {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: #0b1230; color: #c9d3f5; font-size: 14px; letter-spacing: -0.28px;
+  transition: opacity 300ms; pointer-events: none;
+}
+.loading.done { opacity: 0; }
+.hint {
+  display: none; flex: none; padding: 8px 16px;
+  background: var(--blue-soft); color: var(--ink);
+  font-size: 13px; line-height: 1.6; text-align: center;
+}
+
+@media (max-width: 760px) {
+  .home { padding: 40px 16px 56px; }
+  .pair { grid-template-columns: 1fr; gap: 16px; }
+  .variant { margin-top: 36px; }
+  .bar { gap: 8px; padding: 0 12px; flex-wrap: nowrap; overflow-x: auto; }
+  .back span, .ext span { display: none; }
+  .back { padding: 0 10px; }
+  .group a { min-width: 0; padding: 0 12px; }
+  .hint { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<main class="home" id="home">
+  <div class="wrap">
+    <h1>SPEP LangON 시안</h1>
+    <p class="lede">A·B·C안의 PC 소개 페이지와 모바일 시안을 한곳에 모았습니다. 카드를 누르면 같은 창에서 열리고, 위쪽 막대에서 다른 안으로 바로 넘어갈 수 있습니다.</p>
+    <div id="list"></div>
+    <p class="foot">PC 화면의 크롬이나 사파리에서 보시면 가장 정확합니다. 시안은 각 팀원이 만든 페이지를 그대로 불러온 것이라, 수정되면 이 페이지에도 바로 반영됩니다.</p>
+  </div>
+</main>
+
+<div class="viewer" id="viewer" hidden>
+  <header class="bar">
+    <a class="back" href="#/" id="back" aria-label="시안 목록으로 돌아가기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>시안 목록</span>
+    </a>
+    <nav class="group" id="variants" aria-label="시안 선택"></nav>
+    <nav class="group" id="devices" aria-label="화면 선택"></nav>
+    <span class="spacer-grow"></span>
+    <a class="ext" id="ext" target="_blank" rel="noopener">
+      <span>새 탭에서 열기</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+    </a>
+  </header>
+  <div class="hint">화면이 작게 보이면 PC에서 열어 주세요.</div>
+  <div class="stage" id="stage">
+    <div class="loading" id="loading">시안을 불러오는 중입니다</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var VARIANTS = [
+    { key: "a", label: "A안", note: "밝은 블루 톤" },
+    { key: "b", label: "B안", note: "어두운 네이비 + 사진" },
+    { key: "c", label: "C안", note: "어두운 네이비 + 3D 아이콘" }
+  ];
+  var DEVICES = [
+    { key: "pc", label: "PC", name: "PC 소개 페이지", sub: "랜딩 페이지 전체를 스크롤해서 봅니다" },
+    { key: "mo", label: "모바일", name: "모바일 시안", sub: "휴대폰 화면 안에서 직접 눌러 봅니다" }
+  ];
+  var URLS = {
+    "a-pc": "https://uxui-test-2.github.io/SPEP_LangON_Atype_PC-7296da/",
+    "a-mo": "https://uxui-test-2.github.io/SPEP_LangON_Atype_MO-b41500/",
+    "b-pc": "https://uxui-test-3.github.io/SPEP_LangON_Btype_PC-177479/",
+    "b-mo": "https://uxui-test-3.github.io/SPEP_LangON_Btype_MO-788810/",
+    "c-pc": "https://uxui-test-1.github.io/SPEP_LangON_Ctype_PC-358034/",
+    "c-mo": "https://uxui-test-1.github.io/SPEP_LangON_Ctype_MO-674434/"
+  };
+  var BASE_TITLE = "SPEP LangON 시안";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var home = $("home"), viewer = $("viewer"), stage = $("stage"), loading = $("loading");
+  var frames = {};
+  var arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  function el(tag, attrs, html) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  // 목록 화면
+  (function buildList() {
+    var list = $("list");
+    VARIANTS.forEach(function (v) {
+      var sec = el("section", { "class": "variant", "aria-labelledby": "h-" + v.key });
+      sec.appendChild(el("div", { "class": "variant-head" },
+        '<h2 id="h-' + v.key + '">' + v.label + '</h2><span>' + v.note + '</span>'));
+      var pair = el("div", { "class": "pair" });
+      DEVICES.forEach(function (d) {
+        var key = v.key + "-" + d.key;
+        var a = el("a", { "class": "card", href: "#/" + key });
+        a.innerHTML =
+          '<div class="thumb"><img src="thumbs/' + key + '.jpg" width="960" height="600" alt="' + v.label + ' ' + d.name + ' 첫 화면" loading="lazy" decoding="async"></div>' +
+          '<div class="card-body"><div><div class="card-title">' + v.label + ' · ' + d.name + '</div>' +
+          '<div class="card-sub">' + d.sub + '</div></div>' +
+          '<span class="go">바로가기 ' + arrow + '</span></div>';
+        pair.appendChild(a);
+      });
+      sec.appendChild(pair);
+      list.appendChild(sec);
+    });
+  })();
+
+  // 보기 화면
+  function renderBar(v, d) {
+    var vn = $("variants"), dn = $("devices");
+    vn.innerHTML = ""; dn.innerHTML = "";
+    VARIANTS.forEach(function (x) {
+      var a = el("a", { href: "#/" + x.key + "-" + d }, x.label);
+      if (x.key === v) a.setAttribute("aria-current", "page");
+      vn.appendChild(a);
+    });
+    DEVICES.forEach(function (x) {
+      var a = el("a", { href: "#/" + v + "-" + x.key }, x.label);
+      if (x.key === d) a.setAttribute("aria-current", "page");
+      dn.appendChild(a);
+    });
+  }
+
+  function showFrame(key) {
+    Object.keys(frames).forEach(function (k) { frames[k].hidden = (k !== key); });
+    if (!frames[key]) {
+      loading.classList.remove("done");
+      var f = el("iframe", {
+        src: URLS[key],
+        title: key.toUpperCase(),
+        allow: "autoplay; fullscreen",
+        referrerpolicy: "no-referrer"
+      });
+      f.addEventListener("load", function () { if (!f.hidden) loading.classList.add("done"); f.dataset.loaded = "1"; });
+      frames[key] = f;
+      stage.appendChild(f);
+    } else {
+      loading.classList.toggle("done", frames[key].dataset.loaded === "1");
+    }
+  }
+
+  function route() {
+    var m = /^#\/([abc])-(pc|mo)$/.exec(location.hash);
+    if (!m) {
+      viewer.hidden = true; home.hidden = false;
+      document.title = BASE_TITLE;
+      return;
+    }
+    var v = m[1], d = m[2], key = v + "-" + d;
+    var vl = VARIANTS.filter(function (x) { return x.key === v; })[0].label;
+    var dl = DEVICES.filter(function (x) { return x.key === d; })[0].label;
+    home.hidden = true; viewer.hidden = false;
+    document.title = vl + " " + dl + " · " + BASE_TITLE;
+    renderBar(v, d);
+    $("ext").setAttribute("href", URLS[key]);
+    showFrame(key);
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !viewer.hidden) location.hash = "#/";
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
