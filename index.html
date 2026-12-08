@@ -63,7 +63,6 @@ a { color: inherit; text-decoration: none; }
 .variant:first-of-type { margin-top: 40px; }
 .variant-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
 .variant-head h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.48px; }
-.variant-head span { color: var(--ink-2); font-size: 14px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
 .card {
@@ -105,7 +104,6 @@ a { color: inherit; text-decoration: none; }
 .go svg { transition: transform 260ms var(--ease); }
 .card:hover .go svg { transform: translateX(3px); }
 
-.foot { margin-top: 56px; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 /* ───── 보기 화면 ───── */
 .viewer { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0b1230; }
@@ -172,7 +170,6 @@ a { color: inherit; text-decoration: none; }
     <h1>SPEP LangON 시안</h1>
     <p class="lede">A·B·C안의 PC 소개 페이지와 모바일 시안을 한곳에 모았습니다. 카드를 누르면 같은 창에서 열리고, 위쪽 막대에서 다른 안으로 바로 넘어갈 수 있습니다.</p>
     <div id="list"></div>
-    <p class="foot">PC 화면의 크롬이나 사파리에서 보시면 가장 정확합니다. 시안은 각 팀원이 만든 페이지를 그대로 불러온 것이라, 수정되면 이 페이지에도 바로 반영됩니다.</p>
   </div>
 </main>
 
@@ -201,9 +198,9 @@ a { color: inherit; text-decoration: none; }
   "use strict";
 
   var VARIANTS = [
-    { key: "a", label: "A안", note: "밝은 블루 톤" },
-    { key: "b", label: "B안", note: "어두운 네이비 + 사진" },
-    { key: "c", label: "C안", note: "어두운 네이비 + 3D 아이콘" }
+    { key: "a", label: "A안" },
+    { key: "b", label: "B안" },
+    { key: "c", label: "C안" }
   ];
   var DEVICES = [
     { key: "pc", label: "PC", name: "PC 소개 페이지", sub: "랜딩 페이지 전체를 스크롤해서 봅니다" },
@@ -237,7 +234,7 @@ a { color: inherit; text-decoration: none; }
     VARIANTS.forEach(function (v) {
       var sec = el("section", { "class": "variant", "aria-labelledby": "h-" + v.key });
       sec.appendChild(el("div", { "class": "variant-head" },
-        '<h2 id="h-' + v.key + '">' + v.label + '</h2><span>' + v.note + '</span>'));
+        '<h2 id="h-' + v.key + '">' + v.label + '</h2>'));
       var pair = el("div", { "class": "pair" });
       DEVICES.forEach(function (d) {
         var key = v.key + "-" + d.key;
